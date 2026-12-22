@@ -1,3 +1,4 @@
+import { getAttributions } from '#lib/api/attributions.js';
 import type { APIMeta } from '$/@types/api.pokecompanion';
 import { PUBLIC_API_HOST } from '$app/env/public';
 import type { LayoutLoad } from './$types';
@@ -13,6 +14,7 @@ import { getCookie } from '#lib/utils/cookies.js';
 export const load: LayoutLoad = async ({ fetch, depends, data }) => {
 	depends(DEPEND_ALL_TAGS);
 	const runtimeFetch = getLoadFetch(fetch);
+	const attributions = getAttributions(runtimeFetch);
 
 	// Resolve settings: on the server this uses cookie values from +layout.server.ts,
 	// on the client this uses the live store values (initialised by cookieHandlers).
@@ -50,6 +52,7 @@ export const load: LayoutLoad = async ({ fetch, depends, data }) => {
 				};
 
 		return {
+			attributions: await attributions,
 			...metaBody,
 			tags: tagBody,
 			currentUser: data.currentUser,
@@ -58,6 +61,7 @@ export const load: LayoutLoad = async ({ fetch, depends, data }) => {
 	} catch (err) {
 		console.error('Failed to get base system configuration', err);
 		return {
+			attributions: await attributions,
 			games: [],
 			languages: [],
 			lastPokedexEntry: 1,

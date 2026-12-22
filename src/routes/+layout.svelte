@@ -150,7 +150,7 @@
 	</div>
 </div>
 
-<Footer />
+<Footer attributions={data.attributions} />
 
 <style>
 	.app-shell {

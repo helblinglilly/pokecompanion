@@ -4,6 +4,22 @@
  */
 
 export interface paths {
+	'/attributions': {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get: operations['GetAttributions'];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	'/user/{username}': {
 		parameters: {
 			query?: never;
@@ -584,6 +600,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
 	schemas: {
+		Attributions: {
+			providers: {
+				url: string;
+				name: string;
+			}[];
+			disclaimers: string[];
+			sections: {
+				entries: {
+					url: string;
+					label: string;
+					description: string;
+				}[];
+				websiteOnly?: boolean;
+				title: string;
+			}[];
+		};
 		TagContents: {
 			move?: {
 				/**
@@ -2275,6 +2307,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+	GetAttributions: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Ok */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					'application/json': components['schemas']['Attributions'];
+				};
+			};
+		};
+	};
 	getUser: {
 		parameters: {
 			query?: never;

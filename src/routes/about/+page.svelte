@@ -1,4 +1,6 @@
-<script>
+<script lang="ts">
+	import type { PageData } from './$types';
+	let { data }: { data: PageData } = $props();
 	import SocialPreview from '$/lib/components/SocialPreview.svelte';
 </script>
 
@@ -47,35 +49,30 @@
 		</p>
 	</section>
 
-	<section>
+	<section id="legal">
 		<h2 class="h2">Legal</h2>
-		<p>
-			Neither this website, nor its creators or otherwise affiliated are associated with Nintendo.
-			Pokémon and any associated contents displayed are trademarks of Nintendo.
-		</p>
-		<p>
-			PokéAPI is licensed for use with a modified <a
-				href="https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md">BSD-3 License</a
-			>. This website is not associated with PokéAPI.
-		</p>
-
-		<p>
-			This website is licensed under <a
-				href="https://github.com/helblinglilly/pokecompanion/blob/main/LICENSE"
-				>GNU General Public License v3.0.</a
-			>
-		</p>
-
-		<p>
-			Massive thank you to <a href="https://www.pkparaiso.com/espada_escudo/sprites_pokemon.php"
-				>pkparaiso</a
-			> for making the animated Sword/Shield Pokemon sprites freely accessible.
-		</p>
-
-		<p>
-			Massive thank you to <a href="https://www.reddit.com/user/adamsb0303/">u/adamsb0303</a> for making
-			the animated Scarlet/Violet Pokemon sprites freely accessible.
-		</p>
+		{#if data.attributions}
+			{#each data.attributions.disclaimers as notice}
+				<p>{notice}</p>
+			{/each}
+			{#each data.attributions.sections as section}
+				<h3 class="h3">{section.title}</h3>
+				{#each section.entries as entry}
+					<p>
+						{entry.description}
+						{#if entry.url.startsWith('https://')}
+							<a href={entry.url}>{entry.label}</a>
+						{/if}
+					</p>
+				{/each}
+			{/each}
+		{:else}
+			<p>
+				Legal information is temporarily unavailable. <a data-sveltekit-reload href="/about#legal"
+					>Try again</a
+				>
+			</p>
+		{/if}
 	</section>
 </div>
 

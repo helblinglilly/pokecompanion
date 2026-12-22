@@ -1,3 +1,9 @@
+<script lang="ts">
+	import type { LayoutData } from './$types';
+
+	let { attributions }: Pick<LayoutData, 'attributions'> = $props();
+</script>
+
 <footer>
 	<div class="columns md:gap-2">
 		<div class="column footer-column grid justify-center md:block md:text-left">
@@ -9,11 +15,15 @@
 			</div>
 		</div>
 		<div class="column footer-column grid text-center">
-			<div class="inline-flex text-center justify-center">
-				<p>Powered by</p>
-				&nbsp;
-				<a href="https://pokeapi.co" class="underline">PokéAPI</a>
-			</div>
+			{#each attributions?.providers ?? [] as provider}
+				{#if provider.url.startsWith('https://')}
+					<div class="inline-flex text-center justify-center">
+						<p>Powered by</p>
+						&nbsp;
+						<a href={provider.url} class="underline">{provider.name}</a>
+					</div>
+				{/if}
+			{/each}
 
 			<div class="inline-grid lg:inline-flex text-center justify-center">
 				<p class="hidden lg:block built-at-label">Built at</p>
@@ -32,8 +42,11 @@
 		</div>
 
 		<div id="disclaimer" class="column">
-			<p>Pokémon and Pokémon character names are trademarks of Nintendo.</p>
-			<p>This site is not associated with Nintendo, Gamefreak, The Pokémon Company or PokéAPI</p>
+			{#each attributions?.disclaimers ?? [] as notice}
+				<p>{notice}</p>
+			{:else}
+				<a href="/about#legal">Legal information</a>
+			{/each}
 		</div>
 	</div>
 </footer>
