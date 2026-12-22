@@ -224,7 +224,6 @@ layer; “review” means confirm or remove rather than migrate.
 | `src/routes/ScrollToTop.svelte`                       | Low    | Keep local style block; tokenise colour/elevation values.                                                                    |
 | `src/routes/SelfMarketing.svelte`                     | Low    | Utility/global layout only; migrate after layout decision.                                                                   |
 | `src/routes/about/+page.svelte`                       | Low    | Keep local page styles and tokenise raw values.                                                                              |
-| `src/routes/app/invite/+page.svelte`                  | Low    | Keep local form/page styles and use form tokens.                                                                             |
 | `src/routes/feedback/+page.svelte`                    | Low    | Utility/global layout only; migrate after layout decision.                                                                   |
 | `src/routes/settings/+page.svelte`                    | Medium | Move inline declarations and consolidate its local style block with tokenised controls.                                      |
 | `src/routes/auth/signin/+page.svelte`                 | Medium | Move two static inline layout declarations locally; coordinate shared `brands.css`.                                          |
