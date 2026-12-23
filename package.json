@@ -37,7 +37,7 @@
     "baseline-browser-mapping": "^2.11.13",
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-svelte": "^3.22.0",
+    "eslint-plugin-svelte": "^3.24.1",
     "esm": "^3.2.25",
     "globals": "^17.9.0",
     "jest-dom": "^4.0.0",
