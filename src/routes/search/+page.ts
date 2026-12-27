@@ -11,7 +11,7 @@ export const load: PageLoad = async ({ fetch, url, parent, depends }) => {
 	const settings = resolveSettings(serverSettings);
 
 	const searchRequestUrl = addSettingsToUrl(
-		new URL(`${PUBLIC_API_HOST}/search?term=${url.searchParams.get('term')}`),
+		new URL(`${PUBLIC_API_HOST}/search?term=${url.searchParams.get('term')}&pageSize=50`),
 		settings,
 		url.searchParams
 	);

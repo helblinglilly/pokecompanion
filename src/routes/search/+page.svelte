@@ -46,6 +46,7 @@
 			);
 
 			url.searchParams.append('term', page.url.searchParams.get('term') ?? '');
+			url.searchParams.set('pageSize', '50');
 			url.searchParams.append('page', `${pokemonPage + 1}`);
 
 			const res = await fetch(url);
@@ -73,6 +74,7 @@
 			);
 
 			url.searchParams.append('term', page.url.searchParams.get('term') ?? '');
+			url.searchParams.set('pageSize', '50');
 			url.searchParams.append('page', `${movesPage + 1}`);
 
 			const res = await fetch(url);
@@ -100,6 +102,7 @@
 			);
 
 			url.searchParams.append('term', page.url.searchParams.get('term') ?? '');
+			url.searchParams.set('pageSize', '50');
 			url.searchParams.append('page', `${abilityPage + 1}`);
 
 			const res = await fetch(url);
@@ -127,6 +130,7 @@
 			);
 
 			url.searchParams.append('term', page.url.searchParams.get('term') ?? '');
+			url.searchParams.set('pageSize', '50');
 			url.searchParams.append('page', `${itemsPage + 1}`);
 
 			const res = await fetch(url);
