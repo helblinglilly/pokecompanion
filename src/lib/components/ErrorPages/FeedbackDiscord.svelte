@@ -54,19 +54,45 @@
 		gap: 1rem;
 	}
 
+	form > p:first-child {
+		margin: 0;
+	}
+
 	label {
 		font-weight: 700;
+		margin-top: 0.25rem;
 	}
 
 	textarea {
+		box-sizing: border-box;
 		width: 100%;
-		min-height: 10rem;
-		background-color: white;
+		min-height: 12rem;
+		padding: 0.875rem 1rem;
+		border: 1px solid var(--color-control-border);
+		border-radius: var(--radius-control);
+		background-color: var(--color-control);
+		color: var(--color-text);
+		font: inherit;
+		line-height: 1.5;
+		resize: vertical;
+	}
+
+	textarea::placeholder {
+		color: var(--color-text);
+		opacity: 0.65;
+	}
+
+	textarea:focus-visible {
+		border-color: var(--color-accent);
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
 	}
 
 	.character-count {
-		margin-top: -0.5rem;
+		margin: -0.5rem 0 0;
+		color: var(--color-text);
 		font-size: 0.85rem;
 		opacity: 0.7;
+		text-align: right;
 	}
 </style>
