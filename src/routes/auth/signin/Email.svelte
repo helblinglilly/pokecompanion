@@ -196,7 +196,7 @@
 				<p class="text-error">{signupError}</p>
 			{/if}
 
-			<div class="inline-flex justify-between gap-4">
+			<div class="inline-flex justify-between gap-4 mt-4">
 				<div class="column form-action form-action-start">
 					<Button classes="w-full" type="submit">Log in</Button>
 				</div>
